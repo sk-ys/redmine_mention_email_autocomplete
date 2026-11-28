@@ -68,6 +68,13 @@ In an editor that supports Redmine mentions:
    - Domain part: `example.com`
 3. Select a user from the suggestions.
 
+## Testing
+
+From the Redmine root directory, run:
+
+```sh
+bundle exec rails test plugins/redmine_mention_email_autocomplete/test/unit/mention_email_autocomplete_test.rb
+```
 
 ## License
 
