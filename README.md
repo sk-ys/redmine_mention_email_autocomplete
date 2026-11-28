@@ -7,6 +7,7 @@ Redmine Mention Email Autocomplete allows users to find Redmine users by email a
 ## Features
 
 - Adds email addresses to the existing search keys used by Redmine's mention candidate autocomplete.
+- Supports searching by the full email address, the local part (before `@`), or the domain part (after `@`).
 - Adds the email address to eligible mention candidates.
 - Respects Redmine users' **Hide my email address** setting.
 
@@ -40,8 +41,11 @@ Open **Administration > Plugins**, locate **Redmine Mention Email Autocomplete**
 | Setting                           | Default  | Description                                                                                                           |
 | --------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
 | Show email in mention suggestions | Disabled | When enabled, appends the email address to the user's displayed name, for example: `John Smith <jsmith@example.com>`. |
+| Search target                     | Full email address | Selects the part of the email address used for matching: full address, local part (before `@`), or domain part (after `@`). |
 
 The setting applies globally to all users.
+
+`Search target` is disabled when `Show email in mention suggestions` is enabled. In that case, the full email address is displayed and used for matching.
 
 ### Email privacy
 
@@ -58,7 +62,10 @@ Email visibility does not expose hidden addresses to users who are not allowed t
 In an editor that supports Redmine mentions:
 
 1. Type `@`.
-2. Enter all or part of a visible email address.
+2. Enter all or part of the configured email search target:
+   - Full email address: `jsmith@example.com`
+   - Local part: `jsmith`
+   - Domain part: `example.com`
 3. Select a user from the suggestions.
 
 

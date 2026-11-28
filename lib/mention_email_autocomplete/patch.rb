@@ -8,6 +8,15 @@ module MentionEmailAutocomplete
       User.current.admin? || User.current == user || !user.pref.hide_mail
     end
 
+    def mention_email_search_text(mail)
+      local, domain = mail.to_s.split('@', 2)
+      case Setting.plugin_redmine_mention_email_autocomplete['search_target']
+      when 'local'  then local
+      when 'domain' then domain
+      else mail
+      end
+    end
+
     def format_users_json(users)
       q = params[:q].to_s.strip.downcase
 
@@ -29,7 +38,7 @@ module MentionEmailAutocomplete
         else
           # Do not display the email address as part of the suggestion
           # Note: lastname is not normally displayed in the suggestion, so we append the email here
-          h['lastname'] = "#{h['lastname']} #{u.mail}"
+          h['lastname'] = "#{h['lastname']} #{mention_email_search_text(u.mail)}"
         end
       end
       json

@@ -7,6 +7,7 @@ Redmine::Plugin.register :redmine_mention_email_autocomplete do
   author_url 'https://github.com/sk-ys'
   settings default: {
     'show_mail' => '0',
+    'search_target' => 'full'
   }, partial: 'settings/mention_email_autocomplete'
 end
 

@@ -1,3 +1,8 @@
 ja:
   mention_email_autocomplete:
     label_show_mail: メンション候補にメールアドレスを表示
+    label_search_target: 検索対象
+    label_target_full: メールアドレス全体
+    label_target_local: ローカル部（＠より前）
+    label_target_domain: ドメイン部（＠より後）
+    label_search_target_setting_disabled_hint: メンション候補にメールアドレスを表示する場合、検索対象設定は無効になります

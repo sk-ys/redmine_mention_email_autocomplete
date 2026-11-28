@@ -1,3 +1,8 @@
 en:
   mention_email_autocomplete:
     label_show_mail: Show email in mention suggestions
+    label_search_target: Search target
+    label_target_full: Full email address
+    label_target_local: Local part (before @)
+    label_target_domain: Domain part (after @)
+    label_search_target_setting_disabled_hint: Search target setting is disabled when email is shown in mention suggestions

@@ -2,3 +2,26 @@
   <%= label_tag 'settings[show_mail]', l("mention_email_autocomplete.label_show_mail") %>
   <%= check_box_tag 'settings[show_mail]', '1', @settings['show_mail'] == '1' %>
 </p>
+<p>
+  <%= label_tag 'settings[search_target]', l("mention_email_autocomplete.label_search_target") %>
+  <%= select_tag 'settings[search_target]',
+        options_for_select(
+          [[l("mention_email_autocomplete.label_target_full"), 'full'],
+           [l("mention_email_autocomplete.label_target_local"), 'local'],
+           [l("mention_email_autocomplete.label_target_domain"), 'domain']],
+          @settings['search_target']),
+        disabled: @settings['show_mail'] == '1'
+  %>
+  <br>
+  <em><%= l("mention_email_autocomplete.label_search_target_setting_disabled_hint") %></em>
+</p>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const showMailCheckbox = document.querySelector('input[name="settings[show_mail]"]');
+    const searchTargetSelect = document.querySelector('select[name="settings[search_target]"]');
+
+    showMailCheckbox.addEventListener('change', function() {
+      searchTargetSelect.disabled = showMailCheckbox.checked;
+    });
+  });
+</script>
